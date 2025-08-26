@@ -1,0 +1,117 @@
+<html>
+<head>
+    <title>Portofolio</title>
+    <link rel="stylesheet" href="Login Page/login.css">
+</head>
+<body>
+    <center>
+        <div class="didiv">
+            <h1>Formulir Pendaftaran Ekskul gweh</h1>
+            <form class="raja" id="formEkskul" action="#" method="get"> 
+                <label>NIS</label><br>
+                <input class="input" placeholder="Masukkan NIS" type="text" name="nis" required><br>
+              
+                <label>Nama</label><br>
+                <input class="input" placeholder="Masukkan nama" type="text" name="nama" required><br>
+
+                <label>Jenis Kelamin</label><br>
+                <input type="radio" name="jk" value="Laki-laki" required> 
+                <label>Laki-laki</label>
+                <input type="radio" name="jk" value="Perempuan" required> Perempuan
+                <br><br>
+               
+                <label>Nomor HandPhone</label><br>
+                <input class="input" placeholder="Masukkan Nomor HP" type="tel" name="hp" required><br>
+                
+                <button class="button" type="submit" id="submitBtn">Kirim</button>
+            </form>              
+        </div>
+        
+        <table border="1" id="tabelData">
+            <thead>
+                <tr>
+                    <th>NIS</th>
+                    <th>Nama</th>
+                    <th>JK</th>
+                    <th>No HP</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </center>
+    
+    <!-- Data dari form akan masuk ke sini -->
+    <script>
+        const form = document.getElementById('formEkskul');
+        const tabel = document.getElementById('tabelData').querySelector('tbody');
+        const submitBtn = document.getElementById('submitBtn');
+
+        let editRow = null;
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nis = form.nis.value;
+            const nama = form.nama.value;
+            const jk = form.jk.value; // radio button value
+            const hp = form.hp.value;
+
+            if (editRow) {
+                // Update data
+                editRow.cells[0].textContent = nis;
+                editRow.cells[1].textContent = nama;
+                editRow.cells[2].textContent = jk;
+                editRow.cells[3].textContent = hp;
+                submitBtn.textContent = "Kirim";
+                editRow = null;
+            } else {
+                // Tambah baris baru
+                const row = tabel.insertRow();
+                row.insertCell(0).textContent = nis;
+                row.insertCell(1).textContent = nama;
+                row.insertCell(2).textContent = jk;
+                row.insertCell(3).textContent = hp;
+
+                const aksiCell = row.insertCell(4);
+
+                const editBtn = document.createElement("button");
+                editBtn.textContent = "Edit";
+                editBtn.type = "button";
+                editBtn.onclick = function() {
+                    form.nis.value = row.cells[0].textContent;
+                    form.nama.value = row.cells[1].textContent;
+
+                    // pilih radio sesuai data
+                    const jkValue = row.cells[2].textContent;
+                    form.querySelectorAll('input[name="jk"]').forEach(radio => {
+                        radio.checked = (radio.value === jkValue);
+                    });
+
+                    form.hp.value = row.cells[3].textContent;
+                    editRow = row;
+                    submitBtn.textContent = "Update";
+                };
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Hapus";
+                deleteBtn.type = "button";
+                deleteBtn.onclick = function() {
+                    tabel.removeChild(row);
+                    if (editRow === row) {
+                        editRow = null;
+                        submitBtn.textContent = "Kirim";
+                        form.reset();
+                    }
+                };
+
+                aksiCell.appendChild(editBtn);
+                aksiCell.appendChild(deleteBtn);
+            }
+
+            form.reset();
+        });
+    </script>
+</body>
+</html>

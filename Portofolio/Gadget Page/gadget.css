@@ -1,0 +1,348 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
+}
+
+.banner {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-color: #171716;
+}
+
+.background-1 {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+.navbar {
+    width: 85%;
+    margin: auto;
+    padding: 35px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    position: fixed;
+    top: 20px;
+    left: 40px;
+    transition:cubic-bezier(1, 0, 0, 1) 0.33s;
+}
+
+.logo:hover {
+    width: 80px;
+    height: 80px;
+}
+
+.navbar ul li {
+    list-style-type: none;
+    display: inline-block;
+    margin: 0 20px;
+    position: fixed;
+    top: 30px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: aliceblue;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px #efefef, 0 0 10px #efefef, 0 0 15px #efefef, 0 0 15px #efefef;
+}
+
+.navbar ul li::after {
+    content: '';
+    height: 3px;
+    width: 0%;
+    background: #ffffff;
+    position: absolute;
+    left: 0;
+    bottom: -10;
+    transition: 0.55s;
+}
+
+.navbar ul li:hover::after {
+    width: 100%;
+}
+
+.coludkumpul {
+    position:relative;
+    top: 70px;
+}
+.cloud1 {
+    top: -30px;
+}
+
+.cloud2 {
+    top: -250px;
+    opacity: 90%;
+}
+
+.cloud3 {
+    margin-top: -440px;
+    opacity: 80%;
+}
+
+.cloud4 {
+    margin-top: -90px;
+    opacity: 50%;
+}
+
+.content {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    color: #efefef;
+}
+
+.text-box {
+    position: relative;
+    top: 80px;
+    text-shadow: 0 0 5px #efefef, 0 0 10px #efefef, 0 0 15px #efefef;
+}
+
+.content h1 {
+    font-size: 75px;
+    margin-top: 80px;
+    margin-bottom: 10px;
+    font: bold;
+}
+
+.content h2 {
+    font-size: 25px;
+    margin-bottom: 1px;
+}
+
+.content p {
+    margin: 20px auto;
+    font-weight: 100;
+    line-height: 25px;
+}
+
+button {
+    --glow-color: rgb(158, 188, 248);
+    --glow-spread-color: rgba(0, 99, 192, 0.781);
+    --enhanced-glow-color: rgb(226, 240, 255);
+    --btn-color: rgb(46, 150, 230);
+    border: .25em solid var(--glow-color);
+    padding: 1em 3em;
+    color: var(--glow-color);
+    font-size: 15px;
+    font-weight: bold;
+    background-color: var(--btn-color);
+    border-radius: 1em;
+    outline: none;
+    box-shadow: 0 0 1em .25em var(--glow-color),
+        0 0 4em 1em var(--glow-spread-color),
+        inset 0 0 .75em .25em var(--glow-color);
+    text-shadow: 0 0 .5em var(--glow-color);
+    position: relative;
+    transition: all 0.3s;
+    text-align: center;
+    margin-top: 75px;
+    top: 66px;
+    margin-right: 950px;
+    border-radius: 25px;
+    width: 200px
+}
+
+
+button::after {
+    pointer-events: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: var(--glow-spread-color);
+    filter: blur(2em);
+    opacity: .7;
+    transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
+}
+
+button:hover {
+    color: var(--btn-color);
+    background-color: var(--glow-color);
+    box-shadow: 0 0 1em .25em var(--glow-color),
+        0 0 4em 2em var(--glow-spread-color),
+        inset 0 0 .75em .25em var(--glow-color);
+}
+
+button:active {
+    box-shadow: 0 0 0.6em .25em var(--glow-color),
+        0 0 2.5em 2em var(--glow-spread-color),
+        inset 0 0 .5em .25em var(--glow-color);
+}
+
+/* BANNER 2 */
+
+.banner2 {
+    background-color: #009688;
+    width: 100%;
+    height: 100%;
+}
+
+.background-2 {
+    width: 100%;
+    height: 100%;
+    position: inherit;
+}
+
+.content2 {
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    transform: translateY(-50%);
+    text-align: center;
+    color: #efefef;
+    text-shadow: 0 0 5px #efefef, 0 0 10px #efefef, 0 0 15px #efefef;
+    color: #171716;
+}
+
+.content3 {
+    position: absolute;
+    width: 100%;
+    top: 100%;
+}
+
+.selengkapnya {
+    position: relative;
+    top: 75px;
+    left: -350px;
+    font-size: 50px;
+}
+
+.selengkapnya_img {
+    position: relative;
+    top: -43px;
+    left: 240px;
+}
+
+/* BANNER 3 */
+
+.banner3 {
+    background-color: #009688;
+    width: 100%;
+    height: 100%;
+}
+
+.background-3 {
+    width: 100%;
+    height: 100%;
+    position: inherit;
+}
+.row-3{
+    position: relative;
+    justify-content: space-around;
+    display: flex;
+    float: center;
+    top: -600px;   
+}
+
+.row-2{
+    position: relative;
+    justify-content: space-around;
+    display: flex;
+    float: center;
+    top: -700px;   
+}
+.row-1{
+    position: relative;
+    justify-content: space-around;
+    display: flex;
+    float: center;
+    top: -800px;
+}
+
+.card {
+    position: relative;
+    width: 350px;
+    height: 400px;
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    overflow: hidden;
+    perspective: 1000px;
+    box-shadow: 0 0 0 5px #ffffff80;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card h2{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.card-image {
+    width: 200px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 25% 25% 25% 25% / 25% 25% 25% 25%;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+}
+
+.card__content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #f2f2f2;
+    transform: rotateX(-90deg);
+    transform-origin: bottom;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover .card__content {
+    transform: rotateX(0deg);
+}
+
+.card__title {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+    font-weight: 700;
+}
+
+.card:hover svg {
+    scale: 0;
+}
+
+.card__description {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: #777;
+    line-height: 1.4;
+}
+
+/* BANNER 4 */
+
+.banner4 {
+    background-color: #009688;
+    width: 100%;
+    height: 100%;
+}
+
+.background-4 {
+    width: 100%;
+    height: 100%;
+    position: inherit;
+}
+  
